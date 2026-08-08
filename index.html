@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Wyścig - Party Game Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section id="setupError" class="panel hidden">
+      <h1>Brak konfiguracji Firebase</h1>
+      <p>Uzupełnij plik <code>firebase-config.js</code>, a następnie odśwież stronę.</p>
+    </section>
+
+    <section id="homeScreen" class="panel hidden">
+      <div class="eyebrow">PARTY GAME - PROTOTYP</div>
+      <h1>WYŚCIG</h1>
+      <p class="lead">TV lub tablet jest planszą. Telefony służą jako kontrolery.</p>
+      <div class="stack">
+        <button id="createRoomBtn" class="primary">UTWÓRZ GRĘ NA TV / TABLECIE</button>
+        <button id="joinModeBtn" class="secondary">DOŁĄCZ Z TELEFONU</button>
+      </div>
+    </section>
+
+    <section id="joinScreen" class="panel hidden narrow">
+      <button class="back-link" data-back>← Wróć</button>
+      <div class="eyebrow">TELEFON GRACZA</div>
+      <h1>Dołącz do gry</h1>
+      <label>Kod pokoju</label>
+      <input id="roomCodeInput" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off" />
+      <label>Twoje imię</label>
+      <input id="playerNameInput" maxlength="18" placeholder="Mateusz" autocomplete="nickname" />
+      <button id="joinRoomBtn" class="primary">DOŁĄCZ</button>
+      <p id="joinError" class="error"></p>
+    </section>
+
+    <section id="hostScreen" class="hidden host-layout">
+      <header class="host-header">
+        <div>
+          <div class="eyebrow">KOD POKOJU</div>
+          <div id="hostRoomCode" class="room-code">----</div>
+        </div>
+        <div class="join-box">
+          <canvas id="qrCanvas" width="160" height="160"></canvas>
+          <div>
+            <div class="eyebrow">WEJDŹ TELEFONEM</div>
+            <div id="joinUrl" class="join-url"></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="race-card">
+        <div class="race-topline">
+          <div>
+            <div class="eyebrow">WYŚCIG DO METY</div>
+            <h1 id="hostTitle">Czekamy na graczy...</h1>
+          </div>
+          <button id="startGameBtn" class="primary compact" disabled>START GRY</button>
+        </div>
+        <div id="raceBoard" class="race-board"></div>
+      </section>
+
+      <div class="host-footer">
+        <span id="playersCount">0 graczy</span>
+        <button id="resetGameBtn" class="ghost">NOWA RUNDA</button>
+      </div>
+    </section>
+
+    <section id="playerScreen" class="panel hidden player-panel">
+      <div class="eyebrow">TWÓJ KONTROLER</div>
+      <h1 id="playerGreeting">Gracz</h1>
+      <div id="playerStatus" class="status-badge">Czekamy na start...</div>
+      <div class="phone-track">
+        <div id="playerProgress" class="phone-progress"></div>
+      </div>
+      <div id="playerPosition" class="position-text">0 / 25</div>
+      <button id="moveBtn" class="move-button" disabled>NACIŚNIJ!</button>
+      <p class="hint">Każde naciśnięcie = 1 pole.</p>
+      <button id="leaveRoomBtn" class="ghost">OPUŚĆ GRĘ</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
