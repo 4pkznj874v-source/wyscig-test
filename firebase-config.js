@@ -1,11 +1,10 @@
-// Wklej tutaj konfigurację aplikacji WWW z Firebase Console.
-// Ten obiekt konfiguracyjny Firebase dla aplikacji webowej nie jest hasłem ani kluczem prywatnym.
 export const firebaseConfig = {
-  apiKey: "WKLEJ_API_KEY",
-  authDomain: "WKLEJ_PROJECT_ID.firebaseapp.com",
-  databaseURL: "https://WKLEJ_PROJECT_ID-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "WKLEJ_PROJECT_ID",
-  storageBucket: "WKLEJ_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "WKLEJ_MESSAGING_SENDER_ID",
-  appId: "WKLEJ_APP_ID"
+  apiKey: "AIzaSyBUgH2iukJ4ueygYjKzWcci8MQlxMA-Hvw",
+  authDomain: "wyscig-test.firebaseapp.com",
+  databaseURL: "https://wyscig-test-default-rtdb.firebaseio.com",
+  projectId: "wyscig-test",
+  storageBucket: "wyscig-test.firebasestorage.app",
+  messagingSenderId: "57949485227",
+  appId: "1:57949485227:web:54ba61571b187dd7e31fee",
+  measurementId: "G-JFLFJ6QMK6"
 };
